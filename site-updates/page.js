@@ -78,14 +78,14 @@ function Page(){
     var envTop=(VH-E)/2,sIn=Math.min(.9,.86*env.offsetWidth/card.offsetWidth);
     var S=mob?Math.max(VH*.48,F+14)-envTop:((F+E<=VH-28)?(VH-(F+E))/2+F-envTop:F+14-envTop),T1=envTop+S;
     var P=mob?Math.min(C*sIn*.56,T1-VH*.07):Math.min(C*sIn*.46,T1-Math.max(24,VH*.04));
-    var D=VH-envTop+F+60,y0=Math.min(E*.16,F*.55),AF=(VH-C)/2;
+    var full=window.matchMedia("(max-width:600px) and (orientation:portrait)").matches,sF=full?Math.max(scene.clientWidth/card.offsetWidth,VH/C):1,D=VH-envTop+F+60,y0=Math.min(E*.16,F*.55),AF=(VH-C*sF)/2;
     var T=3.8,N=48,tO=.9,tR=.55,tD=1.45,times=[],sY=[],cY=[],cS=[];
     var io=function(x){x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
     var iq=function(x){x=Math.min(1,Math.max(0,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     for(var k=0;k<=N;k++){
       var tt=T*k/N,open1=S*io(tt/tO),s=tt<tD?open1:S+(D-S)*io((tt-tD)/(T-tD)),w=iq((tt-tR)/(T-tR));
       var a=(1-w)*(envTop+y0+open1)+w*AF;
-      times.push(k/N);sY.push(s);cY.push(a-envTop-s);cS.push(sIn+(1-sIn)*w);
+      times.push(k/N);sY.push(s);cY.push(a-envTop-s);cS.push(sIn+(sF-sIn)*w);
     }
     return {T:T,times:times,sY:sY,cY:cY,cS:cS,sIn:sIn,y0:y0};
   }

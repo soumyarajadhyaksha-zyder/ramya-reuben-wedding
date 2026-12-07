@@ -52,3 +52,30 @@
 /* ===== Smoother motion: GPU layers for moving parts, tighter clip box ===== */
 .env2-stage,.env2-card,.env2-flap,.env2-pocket-wrap{will-change:transform}
 .env2-clip{left:-60px;right:-60px}
+
+/* ===== Mobile polish: spacing, line breaks, seamless section join ===== */
+@media(max-width:600px){
+ .invitation-details{padding:52px 28px calc(64px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#f3c3b4 0,#f7d8c6 60px,#fbeedd 190px,#f9e4cf 72%,#f6d5c3 100%)}
+ .rr-monogram{width:74px;margin:0 auto 14px}
+ .details-heading{max-width:11ch;margin:0 auto 4px;font-size:clamp(50px,14.5vw,60px);line-height:1.02;text-wrap:balance}
+ .rr-divider{margin:2px auto 26px}
+ .details-copy{max-width:34ch;font-size:17.5px;line-height:1.72;text-wrap:pretty}
+ .rr-date{margin-top:34px;padding:9px 18px 10px;font-size:13.5px;letter-spacing:.14em}
+ .rr-place{margin-top:12px;font-size:13.5px}
+ .details-followup{max-width:31ch;margin:26px auto 0;font-size:16px;line-height:1.6;text-wrap:balance}
+ .rr-reply{margin:40px -6px 0;padding:26px 18px 26px}
+ .rr-reply-title{margin-bottom:18px;font-size:26px}
+ .details-responses{gap:10px}
+ .details-responses button{min-height:50px;padding:0 8px;font-size:14.5px;letter-spacing:.02em}
+ .rsvp-panel{gap:16px;margin-top:22px}
+ .rsvp-intro{font-size:17px}
+ .rsvp-field span{font-size:14px}
+ .rsvp-field input{height:46px;font-size:17px}
+ .rsvp-message{font-size:26px;text-wrap:balance}
+ .rsvp-sub{font-size:16.5px;text-wrap:balance}
+ .rr-signoff{margin-top:40px;font-size:19px}
+ .open-prompt{bottom:calc(26px + env(safe-area-inset-bottom))}
+ .open-prompt.is-scroll{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .rsvp-dock{bottom:calc(12px + env(safe-area-inset-bottom))}
+ .rsvp-dock button{min-height:46px;font-size:14.5px}
+}

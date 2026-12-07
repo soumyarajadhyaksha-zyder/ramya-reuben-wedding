@@ -103,16 +103,16 @@ function Page(){
   var replied=choice==="declined"||status==="sent";
   return (0,t.jsxs)("main",{className:"invitation-site",children:[
     (0,t.jsxs)("section",{className:"invitation-scene ".concat(open?"is-open":""),"aria-label":"Wedding invitation",children:[
-      (0,t.jsx)(n.E.div,{className:"env2-stage",initial:!1,animate:open&&geo?{y:[0,geo.S,geo.S,geo.D]}:{y:0},transition:settled?{duration:0}:{duration:4.6,times:[0,.22,.62,1],ease:["easeInOut","linear",[.55,0,.25,1]]},children:
+      (0,t.jsx)(n.E.div,{className:"env2-stage",initial:!1,animate:open&&geo?{y:[0,geo.S,geo.S,geo.D]}:{y:0},transition:settled?{duration:0}:{duration:3.9,times:[0,.256,.538,1],ease:["easeInOut","linear",[.65,0,.35,1]]},children:
         (0,t.jsxs)("div",{className:"env2",children:[
           (0,t.jsx)("div",{className:"env2-back"}),
-          (0,t.jsxs)(n.E.div,{className:"env2-flap",style:{transformOrigin:"50% 0%",transformPerspective:1600},initial:!1,animate:{rotateX:open?-180:0},transition:{duration:settled?0:.95,ease:[.45,.05,.25,1]},children:[
-            (0,t.jsx)(n.E.div,{className:"env2-flap-out",initial:!1,animate:{opacity:open?0:1},transition:{duration:.01,delay:open&&!settled?.42:0}}),
-            (0,t.jsx)(n.E.div,{className:"env2-flap-in",initial:!1,animate:{opacity:open?1:0},transition:{duration:.01,delay:open&&!settled?.42:0}})]}),
+          (0,t.jsxs)(n.E.div,{className:"env2-flap",style:{transformOrigin:"50% 0%",transformPerspective:1600},initial:!1,animate:{rotateX:open?-180:0},transition:{duration:settled?0:1,ease:[.4,0,.2,1]},children:[
+            (0,t.jsx)(n.E.div,{className:"env2-flap-out",initial:!1,animate:{opacity:open?0:1},transition:{duration:.01,delay:open&&!settled?.5:0}}),
+            (0,t.jsx)(n.E.div,{className:"env2-flap-in",initial:!1,animate:{opacity:open?1:0},transition:{duration:.01,delay:open&&!settled?.5:0}})]}),
           (0,t.jsx)("div",{className:"env2-clip",children:
             (0,t.jsx)(n.E.div,{className:"env2-card",initial:!1,
-              animate:open&&geo?{opacity:1,y:[geo.y0,geo.y0,geo.y1,geo.y1,geo.yF],scale:[geo.sIn,geo.sIn,geo.sIn,geo.sIn,1]}:{opacity:0,y:geo?geo.y0:0,scale:geo?geo.sIn:.9},
-              transition:settled?{duration:0}:{opacity:{duration:.2,delay:.45},y:{duration:4.6,times:[0,.22,.45,.62,1],ease:["linear",[.3,0,.2,1],"linear",[.55,0,.25,1]]},scale:{duration:4.6,times:[0,.22,.45,.62,1]}},
+              animate:open&&geo?{opacity:1,y:[geo.y0,geo.y0,geo.y1,geo.yF],scale:[geo.sIn,geo.sIn,geo.sIn,1]}:{opacity:0,y:geo?geo.y0:0,scale:geo?geo.sIn:.9},
+              transition:settled?{duration:0}:{opacity:{duration:.3,delay:.4},y:{duration:3.9,times:[0,.192,.538,1],ease:["linear",[.45,0,.2,1],[.65,0,.35,1]]},scale:{duration:3.9,times:[0,.192,.538,1],ease:["linear","linear",[.65,0,.35,1]]}},
               onAnimationComplete:function(){open&&setSettled(!0)},
               children:(0,t.jsx)("img",{className:"save-date-image",src:"".concat(base,"/save-the-date-card-v2.jpg"),alt:"Save the Date for the wedding celebration of Ramya and Reuben, December 2 and 3, 2027, Goa, India"})})}),
           (0,t.jsx)("div",{className:"env2-pocket-wrap",children:(0,t.jsx)("div",{className:"env2-pocket",children:

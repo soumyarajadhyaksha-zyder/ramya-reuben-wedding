@@ -48,3 +48,7 @@
  .env2-card{--card-w:min(90vw,520px,47svh)}
  .env2-address .address-name{font-size:clamp(40px,11vw,72px)}
 }
+
+/* ===== Smoother motion: GPU layers for moving parts, tighter clip box ===== */
+.env2-stage,.env2-card,.env2-flap,.env2-pocket-wrap{will-change:transform}
+.env2-clip{left:-60px;right:-60px}

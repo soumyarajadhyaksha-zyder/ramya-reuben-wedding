@@ -1,0 +1,50 @@
+
+/* ===== Envelope v2: open flap with liner, card slides out of the pocket ===== */
+.env2-stage{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.env2{--notch:54%;--flap-h:57%;position:relative;width:min(74vw,760px);aspect-ratio:1.4;pointer-events:auto}
+.env2-back{position:absolute;inset:0;border-radius:3px;background:#f6ead8 url(/ramya-reuben-wedding/envelope-paper.jpg);background-size:420px;box-shadow:0 22px 40px rgba(120,62,35,.18),inset 0 0 0 1px rgba(150,100,60,.12)}
+.env2-back:before{content:"";position:absolute;left:4%;right:4%;top:3.5%;height:62%;background:url(/ramya-reuben-wedding/envelope-liner.svg);background-size:120px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(166,61,40,.15),inset 0 10px 22px rgba(120,60,30,.12)}
+.env2-flap{position:absolute;left:0;right:0;top:0;height:var(--flap-h);z-index:1;filter:drop-shadow(0 3px 3px rgba(110,64,36,.16))}
+.env2-flap-out,.env2-flap-in{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env2-flap-out{background:#fbf3e7 url(/ramya-reuben-wedding/envelope-paper.jpg);background-size:420px}
+.env2-flap-out:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(214,180,145,.18))}
+.env2-flap-in{background:#f6d6bd url(/ramya-reuben-wedding/envelope-liner.svg);background-size:120px}
+.env2-flap-in:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(255,255,255,.0),rgba(120,60,30,.12))}
+.env2-clip{position:absolute;left:-100vw;right:-100vw;top:-400vh;bottom:0;z-index:2;overflow:hidden;pointer-events:none}
+.env2-card{--card-w:min(46vw,520px,46svh);position:absolute;top:400vh;left:50%;width:var(--card-w);margin-left:calc(var(--card-w)/-2);aspect-ratio:941/1672;transform-origin:50% 0;box-shadow:0 18px 44px rgba(90,45,25,.28);opacity:0}
+.env2-card .save-date-image{display:block;width:100%;height:100%;object-fit:cover}
+.env2-pocket-wrap{position:absolute;inset:0;z-index:3;pointer-events:none;filter:drop-shadow(0 -2px 3px rgba(110,64,36,.18))}
+.env2-pocket{position:absolute;inset:0;border-radius:0 0 3px 3px;clip-path:polygon(0 0,50% var(--notch),100% 0,100% 100%,0 100%);background:#faf1e3 url(/ramya-reuben-wedding/envelope-paper.jpg);background-size:420px}
+.env2-pocket:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.35),transparent 70%)}
+.env2-folds{position:absolute;inset:0;width:100%;height:100%}
+.env2-folds path{fill:none;stroke:rgba(150,100,60,.22);stroke-width:1}
+.env2-address{position:absolute;z-index:4;left:0;right:0;top:76%;transform:translateY(-50%);display:flex;justify-content:center;pointer-events:none}
+.env2-trigger{position:absolute;inset:0;z-index:5;border:0;background:transparent;cursor:pointer}
+.env2-trigger:disabled{display:none}
+.invitation-scene .open-prompt{z-index:9}
+@media(max-width:600px){
+ .env2{--notch:50%;--flap-h:53%;width:100vw;height:100svh;aspect-ratio:auto}
+ .env2-back,.env2-pocket{border-radius:0}
+ .env2-card{--card-w:min(92vw,500px,47svh)}
+ .env2-address{top:72%}
+ .env2-back:before{top:2.5%;height:58%}
+}
+.open-prompt.is-waiting{opacity:0;pointer-events:none}.open-prompt.is-scroll{transition:opacity .6s ease}
+.open-prompt.is-waiting{transition:none}
+
+/* ===== Envelope v2 responsive: flap sized from width, whole open envelope fits the screen ===== */
+.env2{--w:min(74vw,760px,84svh);--fh:calc(var(--w)*.4);width:var(--w);height:calc(var(--w)/1.4);aspect-ratio:auto}
+.env2-flap{height:var(--fh)}
+.env2-pocket{clip-path:polygon(0 0,50% calc(var(--fh)*.97),100% 0,100% 100%,0 100%)}
+.env2-back:before{top:3%;height:calc(var(--fh)*1.15);left:3.5%;right:3.5%}
+.env2-folds{top:auto;bottom:0;height:calc(var(--w)*.27)}
+.env2-address{top:calc(var(--fh) + (100% - var(--fh) - var(--w)*.27)/2 + var(--w)*.06)}
+.env2-card{--card-w:min(62vw,520px,47svh)}
+@media(max-width:600px){.env2{--w:min(74vw,760px,84svh);height:calc(var(--w)/1.4)}}
+@media(orientation:portrait) and (max-width:900px){
+ .env2{--w:100vw;--fh:min(42vw,40svh);width:100vw;height:100svh}
+ .env2-back,.env2-pocket{border-radius:0}
+ .env2-back{box-shadow:none}
+ .env2-card{--card-w:min(90vw,520px,47svh)}
+ .env2-address .address-name{font-size:clamp(40px,11vw,72px)}
+}

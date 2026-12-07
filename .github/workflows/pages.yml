@@ -50,6 +50,12 @@ jobs:
             python site-updates/card_fix.py site/save-the-date-card-v2.jpg site/save-the-date-card-v3.jpg
             grep -rl 'save-the-date-card-v2.jpg' site | xargs sed -i 's/save-the-date-card-v2\.jpg/save-the-date-card-v3.jpg/g'
           fi
+      - name: Serve from custom domain
+        run: |
+          if [ -f site-updates/CNAME ]; then
+            grep -rl 'ramya-reuben-wedding' site | xargs sed -i -e 's#/ramya-reuben-wedding/#/#g' -e 's#\\"/ramya-reuben-wedding\\"#\\"\\"#g' -e 's#"/ramya-reuben-wedding"#""#g'
+            cp site-updates/CNAME site/CNAME
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

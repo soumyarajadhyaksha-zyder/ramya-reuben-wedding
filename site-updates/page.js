@@ -5,11 +5,11 @@ var ChevronsDown=(0,s(9205).Z)("ChevronsDown",[["path",{d:"m7 6 5 5 5-5",key:"1l
 
 /* Optional: paste a form endpoint here (e.g. a Google Apps Script web-app URL or Formspree URL)
    and every reply will be POSTed to it as JSON: {attendance, name, phone, submittedAt}. */
-var RSVP_ENDPOINT="";
+var RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbzIAU-T4wvBhmNP8Cs_h70cXnPCpM6a1w5uKZPfOQk9dizFMY1boMBRnne64kIp9DctVA/exec";
 
 function sendReply(data){
   if(!RSVP_ENDPOINT)return;
-  try{fetch(RSVP_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})}catch(err){}
+  try{fetch(RSVP_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)}).catch(function(){})}catch(err){}
 }
 
 function Divider(){
@@ -133,7 +133,8 @@ function Page(){
       (0,t.jsx)("img",{className:"rr-monogram",src:"".concat(base,"/rr-monogram.png"),alt:"","aria-hidden":"true"}),
       (0,t.jsx)("h2",{className:"details-heading",children:"Come celebrate with us!"}),
       (0,t.jsx)(Divider,{}),
-      (0,t.jsx)("p",{className:"details-copy",children:"Where the river meets the sea, we've found just the spot to tie the knot - and having you there would mean so much to us! Join us as we indulge in intricate wedding traditions and rituals, play dress up like our life depends on it, devour all the food, and party like it's 2010!"}),
+      (0,t.jsx)("p",{className:"details-copy",children:"Where the river meets the sea, we've found just the spot to tie the knot — and having you there would mean so much to us!"}),
+      (0,t.jsx)("p",{className:"details-copy",children:"Join us as we indulge in beautiful wedding traditions and rituals, play dress-up like our lives depend on it, devour all the delicious food, and party like it's 2010!"}),
       (0,t.jsxs)("div",{className:"rr-date",children:[(0,t.jsx)("span",{children:"2nd & 3rd December 2027"})]}),
       (0,t.jsx)("p",{className:"rr-place",children:"Goa, India"}),
       (0,t.jsx)("p",{className:"details-followup",children:"Formal invitation to follow with the wedding itinerary, details of your stay, and travel tips for Goa."}),

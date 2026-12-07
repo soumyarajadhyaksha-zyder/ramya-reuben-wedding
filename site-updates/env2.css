@@ -100,3 +100,6 @@
  .rsvp-field input{height:46px;font-size:16px}
  .rsvp-panel{gap:14px}
 }
+
+/* ===== Two-paragraph intro ===== */
+.details-copy+.details-copy{margin-top:16px}

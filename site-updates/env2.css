@@ -79,3 +79,24 @@
  .rsvp-dock{bottom:calc(12px + env(safe-area-inset-bottom))}
  .rsvp-dock button{min-height:46px;font-size:14.5px}
 }
+
+/* ===== Centred envelope on phones + compact RSVP form ===== */
+@media(orientation:portrait) and (max-width:900px){
+ .env2{--w:min(88vw,520px);--fh:calc(var(--w)*.4);width:var(--w);height:calc(var(--w)/1.25)}
+ .env2-back{border-radius:3px;box-shadow:0 18px 34px rgba(120,62,35,.18),inset 0 0 0 1px rgba(150,100,60,.12)}
+ .env2-pocket{border-radius:0 0 3px 3px}
+ .env2-address .address-name{font-size:clamp(30px,8.6vw,46px)}
+}
+.rr-reply{max-width:420px}
+.rsvp-intro{display:none}
+.rsvp-panel{gap:14px;margin-top:20px}
+.rsvp-field{gap:6px}
+.rsvp-field span{font-size:13px;font-weight:600;letter-spacing:.04em}
+.rsvp-field input{height:46px;padding:0 14px;border:1px solid rgba(192,145,85,.6);border-radius:10px;background:#fffdf9;color:#3d241a;font-size:16px}
+.rsvp-field input:focus{border-color:var(--rr-terracotta);box-shadow:0 0 0 3px rgba(166,61,40,.12)}
+.rsvp-send{min-height:48px;margin-top:4px}
+@media(max-width:600px){
+ .rr-reply{margin:36px auto 0;padding:24px 20px 24px}
+ .rsvp-field input{height:46px;font-size:16px}
+ .rsvp-panel{gap:14px}
+}

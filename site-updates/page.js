@@ -74,8 +74,8 @@ function Page(){
   function measure(){
     var scene=document.querySelector(".invitation-scene"),env=document.querySelector(".env2"),card=document.querySelector(".env2-card"),flap=document.querySelector(".env2-flap");
     if(!scene||!env||!card||!flap)return null;
-    var VH=scene.clientHeight,E=env.offsetHeight,C=card.offsetHeight,F=flap.offsetHeight,mob=window.matchMedia("(orientation:portrait) and (max-width:900px)").matches;
-    var envTop=(VH-E)/2,sIn=mob?.86:.9;
+    var VH=scene.clientHeight,E=env.offsetHeight,C=card.offsetHeight,F=flap.offsetHeight,mob=!1;
+    var envTop=(VH-E)/2,sIn=Math.min(.9,.86*env.offsetWidth/card.offsetWidth);
     var S=mob?Math.max(VH*.48,F+14)-envTop:((F+E<=VH-28)?(VH-(F+E))/2+F-envTop:F+14-envTop),T1=envTop+S;
     var P=mob?Math.min(C*sIn*.56,T1-VH*.07):Math.min(C*sIn*.46,T1-Math.max(24,VH*.04));
     var D=VH-envTop+F+60,y0=Math.min(E*.16,F*.55),AF=(VH-C)/2;

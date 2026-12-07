@@ -40,6 +40,16 @@ jobs:
             grep -rl 'page-9675942b7c3eb2b0\|c8ab30b64b157aa9' site | xargs sed -i 's/page-9675942b7c3eb2b0/page-e7a1c0d3f5b2a904/g; s/c8ab30b64b157aa9/e7a1c0d3f5b2a904/g'
             cp site-updates/index.html site/index.html
           fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Update save-the-date card
+        run: |
+          if [ -f site-updates/card_fix.py ] && [ -f site/save-the-date-card-v2.jpg ]; then
+            pip install --quiet pillow numpy
+            python site-updates/card_fix.py site/save-the-date-card-v2.jpg site/save-the-date-card-v3.jpg
+            grep -rl 'save-the-date-card-v2.jpg' site | xargs sed -i 's/save-the-date-card-v2\.jpg/save-the-date-card-v3.jpg/g'
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -18,10 +18,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Prepare static site
         run: |
           mkdir site
-          unzip -q ramya-reuben-pages.zip -d site
+          # Use the uploaded zip if there is one; otherwise use the last zip saved in the repo history.
+          if [ -f ramya-reuben-pages.zip ]; then
+            unzip -q ramya-reuben-pages.zip -d site
+          else
+            git show 7226680:ramya-reuben-pages.zip > /tmp/base.zip
+            unzip -q /tmp/base.zip -d site
+          fi
+          # Apply the envelope-animation update on top of that zip.
+          if [ -d site-updates ] && [ -f site/_next/static/chunks/app/page-9675942b7c3eb2b0.js ]; then
+            cp site-updates/page.js site/_next/static/chunks/app/page-9675942b7c3eb2b0.js
+            cat site-updates/env2.css >> site/_next/static/css/c8ab30b64b157aa9.css
+            cp site-updates/envelope-liner.svg site/envelope-liner.svg
+            mv site/_next/static/chunks/app/page-9675942b7c3eb2b0.js site/_next/static/chunks/app/page-e7a1c0d3f5b2a904.js
+            mv site/_next/static/css/c8ab30b64b157aa9.css site/_next/static/css/e7a1c0d3f5b2a904.css
+            grep -rl 'page-9675942b7c3eb2b0\|c8ab30b64b157aa9' site | xargs sed -i 's/page-9675942b7c3eb2b0/page-e7a1c0d3f5b2a904/g; s/c8ab30b64b157aa9/e7a1c0d3f5b2a904/g'
+            cp site-updates/index.html site/index.html
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

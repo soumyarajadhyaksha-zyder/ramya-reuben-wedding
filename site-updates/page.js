@@ -31,14 +31,15 @@ function RsvpPanel(props){
   var _p=(0,i.useState)(""),phone=_p[0],setPhone=_p[1];
   var _e=(0,i.useState)(""),err=_e[0],setErr=_e[1];
   if(!choice)return null;
-  if(choice==="declined"){
+  var dec=choice==="declined";
+  if(dec&&status==="declined-sent"){
     return (0,t.jsx)(n.E.div,{className:"rsvp-panel is-message",initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.5},children:
       (0,t.jsxs)("div",{children:[
         (0,t.jsx)("p",{className:"rsvp-message",children:"We’ll miss you at the wedding!"}),
         (0,t.jsx)("p",{className:"rsvp-sub",children:"Thank you for letting us know — you’ll be in our hearts in Goa."}),
         (0,t.jsx)("button",{type:"button",className:"rsvp-link",onClick:function(){setChoice("attending");setStatus("form")},children:"Changed your mind? Tap here"})]})},"declined");
   }
-  if(status==="sent"){
+  if(!dec&&status==="sent"){
     return (0,t.jsx)(n.E.div,{className:"rsvp-panel is-message",initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.5},children:
       (0,t.jsxs)("div",{children:[
         (0,t.jsx)("p",{className:"rsvp-message",children:"Thank you, we’ve saved you a place!"}),
@@ -48,16 +49,16 @@ function RsvpPanel(props){
     ev.preventDefault();
     var digits=phone.replace(/\D/g,"");
     if(!name.trim()){setErr("Please add your name");return}
-    if(digits.length<7){setErr("Please add a contact number");return}
+    if(!dec&&digits.length<7){setErr("Please add a contact number");return}
     setErr("");
-    sendReply({attendance:"attending",name:name.trim(),phone:phone.trim(),submittedAt:new Date().toISOString()});
-    setStatus("sent");
+    sendReply({attendance:dec?"declined":"attending",name:name.trim(),phone:phone.trim(),submittedAt:new Date().toISOString()});
+    setStatus(dec?"declined-sent":"sent");
   }
   return (0,t.jsx)(n.E.form,{className:"rsvp-panel",onSubmit:submit,noValidate:!0,initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.5},children:[
     (0,t.jsx)("p",{className:"rsvp-intro",children:"Wonderful! Just a couple of details…"},"intro"),
-    (0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:"Your name (and others accompanying you)"}),
-      (0,t.jsx)("input",{id:"rsvp-name",type:"text",autoComplete:"name",value:name,onChange:function(e){setName(e.target.value)},placeholder:"e.g. Priya Shah, Arjun Shah"})]},"name"),
-    (0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:"Contact number"}),
+    (0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:dec?"Your name":"Your name (and others accompanying you)"}),
+      (0,t.jsx)("input",{id:"rsvp-name",type:"text",autoComplete:"name",value:name,onChange:function(e){setName(e.target.value)},placeholder:dec?"Full name":"e.g. Priya Shah, Arjun Shah"})]},"name"),
+    (0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:dec?"Contact number (optional)":"Contact number"}),
       (0,t.jsx)("input",{id:"rsvp-phone",type:"tel",inputMode:"tel",autoComplete:"tel",value:phone,onChange:function(e){setPhone(e.target.value)},placeholder:"+91 98765 43210"})]},"phone"),
     err?(0,t.jsx)("p",{className:"rsvp-error",role:"alert",children:err},"err"):null,
     (0,t.jsx)("button",{type:"submit",className:"rsvp-send",children:"Submit"},"send")]},"form");
@@ -106,9 +107,10 @@ function Page(){
   function choose(c,scroll){
     setChoice(c);
     if(c==="attending"&&status!=="sent")setStatus("form");
+    if(c==="declined"&&status!=="declined-sent")setStatus("form");
     if(scroll)setTimeout(function(){var el=document.getElementById("rsvp-anchor");el&&el.scrollIntoView({behavior:"smooth",block:"center"})},60);
   }
-  var replied=choice==="declined"||status==="sent";
+  var replied=status==="sent"||status==="declined-sent";
   return (0,t.jsxs)("main",{className:"invitation-site",children:[
     (0,t.jsxs)("section",{className:"invitation-scene ".concat(open?"is-open":""),"aria-label":"Wedding invitation",children:[
       (0,t.jsx)(n.E.div,{className:"env2-stage",initial:!1,animate:open&&geo?{y:geo.sY}:{y:0},transition:settled?{duration:0}:{duration:geo?geo.T:1,times:geo?geo.times:void 0,ease:"linear"},children:

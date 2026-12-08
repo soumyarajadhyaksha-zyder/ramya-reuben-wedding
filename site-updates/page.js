@@ -51,14 +51,14 @@ function RsvpPanel(props){
     if(!name.trim()){setErr("Please add your name");return}
     if(!dec&&digits.length<7){setErr("Please add a contact number");return}
     setErr("");
-    sendReply({attendance:dec?"declined":"attending",name:name.trim(),phone:phone.trim(),submittedAt:new Date().toISOString()});
+    sendReply({attendance:dec?"declined":"attending",name:name.trim(),phone:dec?"":phone.trim(),submittedAt:new Date().toISOString()});
     setStatus(dec?"declined-sent":"sent");
   }
   return (0,t.jsx)(n.E.form,{className:"rsvp-panel",onSubmit:submit,noValidate:!0,initial:{opacity:0,y:12},animate:{opacity:1,y:0},transition:{duration:.5},children:[
     (0,t.jsx)("p",{className:"rsvp-intro",children:"Wonderful! Just a couple of details…"},"intro"),
     (0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:dec?"Your name":"Your name (and others accompanying you)"}),
       (0,t.jsx)("input",{id:"rsvp-name",type:"text",autoComplete:"name",value:name,onChange:function(e){setName(e.target.value)},placeholder:dec?"Full name":"e.g. Priya Shah, Arjun Shah"})]},"name"),
-    (0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:dec?"Contact number (optional)":"Contact number"}),
+    dec?null:(0,t.jsxs)("label",{className:"rsvp-field",children:[(0,t.jsx)("span",{children:"Contact number"}),
       (0,t.jsx)("input",{id:"rsvp-phone",type:"tel",inputMode:"tel",autoComplete:"tel",value:phone,onChange:function(e){setPhone(e.target.value)},placeholder:"+91 98765 43210"})]},"phone"),
     err?(0,t.jsx)("p",{className:"rsvp-error",role:"alert",children:err},"err"):null,
     (0,t.jsx)("button",{type:"submit",className:"rsvp-send",children:"Submit"},"send")]},"form");
